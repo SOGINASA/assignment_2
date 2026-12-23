@@ -64,7 +64,6 @@ Or run `Main` in IntelliJ IDEA.
 
 ## Screenshots
 
-<!-- TODO: save a screenshot of the program output as docs/screenshots/output.png -->
 ![Program output](docs/screenshots/output.png)
 
 The same output as text:
