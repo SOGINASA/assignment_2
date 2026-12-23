@@ -93,7 +93,6 @@ Volvo - Driver: Dias Nurlanov, license: KZ-104582
 
 ## Reflection
 
-<!-- TODO: write 1-2 paragraphs:
-     - how inheritance simplified the design
-     - how method overriding helped customize behavior
-     - challenges with protected and default access modifiers -->
+Inheritance made the design simpler because the common code is written only once. `brand`, `year`, the driver and the check for an empty driver are in `Vehicle`, so `Car`, `Motorcycle` and `Truck` contain only what is different about them. Method overriding made each vehicle behave in its own way: the loop in `Main` calls the same `startEngine()` for every element of the array, but the car, the motorcycle and the truck print different messages. In `displayInfo()` the subclasses call `super.displayInfo()` first, so they add their own fields without copying the code that prints the brand and year.
+
+The less obvious part was access modifiers. In Java, `protected` gives access not only to subclasses but also to all classes in the same package, so `Main` can read `brand` directly even though it is not a vehicle. This means `protected` protects the fields less than it seems when all classes are in one package. Default access has the opposite limit: `displayDriver()` works here only because `Main` is in the same package as `Vehicle`, and if it was moved to another package, the method would have to become `public`. For this reason I kept the `driver` field `private`, so it can only be changed through `setDriver()`, which checks for `null`.
